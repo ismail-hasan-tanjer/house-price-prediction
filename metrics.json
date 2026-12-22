@@ -1,0 +1,17 @@
+{
+  "rows": 20640,
+  "test_rows": 4128,
+  "cv_rmse": {
+    "Baseline (mean price)": 115617.18526507851,
+    "Linear Regression": 67858.77852206837,
+    "Decision Tree": 69711.03052791595,
+    "Random Forest": 50299.453186193925,
+    "Gradient Boosting": 47016.30164610813
+  },
+  "best_model": "Gradient Boosting",
+  "test": {
+    "rmse": 46259.528834934965,
+    "mae": 30579.1626688626,
+    "r2": 0.8366964784610335
+  }
+}
