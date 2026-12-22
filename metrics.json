@@ -6,12 +6,32 @@
     "Linear Regression": 67858.77852206837,
     "Decision Tree": 69711.03052791595,
     "Random Forest": 50299.453186193925,
-    "Gradient Boosting": 47016.30164610813
+    "Gradient Boosting": 47016.30164610813,
+    "Gradient Boosting (tuned)": 45946.10904185822
   },
-  "best_model": "Gradient Boosting",
+  "best_model": "Gradient Boosting (tuned)",
+  "tuned_settings": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63
+  },
   "test": {
-    "rmse": 46259.528834934965,
-    "mae": 30579.1626688626,
-    "r2": 0.8366964784610335
+    "rmse": 44497.2109784228,
+    "mae": 29129.135318644177,
+    "r2": 0.8489019979459973,
+    "rmse_below_cap": 41145.30352741347
+  },
+  "feature_importance": {
+    "latitude": 43302.682603385634,
+    "longitude": 42839.58910087723,
+    "median_income": 39976.28049978668,
+    "population_per_household": 18031.256819134145,
+    "ocean_proximity": 15988.795726610575,
+    "housing_median_age": 6738.296327360545,
+    "rooms_per_household": 5909.687127997713,
+    "bedrooms_per_room": 2378.8061367532705,
+    "total_bedrooms": 343.52490103147574,
+    "population": 270.0655854051409,
+    "total_rooms": 222.43728373008344,
+    "households": 102.29346490224415
   }
 }
