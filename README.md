@@ -1,5 +1,7 @@
 # House Price Prediction
 
+[![tests](https://github.com/ismail-hasan-tanjer/house-price-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/ismail-hasan-tanjer/house-price-prediction/actions/workflows/tests.yml)
+
 Predicts median house values in California districts, comparing five approaches with cross-validation.
 
 ## Results
@@ -27,6 +29,19 @@ The best model, a tuned Gradient Boosting, on a held-out test set of 4,128 distr
 
 Location and income matter most: shuffling latitude, longitude or median income adds about $40,000 to the error each. Among the engineered features, people per household is the most useful, while the raw room and population counts add almost nothing on top of the ratios.
 
+### Does it work in areas it has never seen?
+
+Partly. A random split puts neighbouring districts in both training and test data, so the model can lean on prices next door. `spatial_check.py` repeats 5-fold cross-validation on the whole dataset, this time holding out complete one-degree map squares:
+
+| Model | RMSE, random split | RMSE, unseen areas |
+|---|---|---|
+| Baseline (mean price) | $115,394 | $116,981 |
+| Linear Regression | $68,162 | $70,586 |
+| Gradient Boosting without coordinates | $57,886 | $61,306 |
+| **Gradient Boosting** | **$44,853** | **$59,341** |
+
+In a new area the error of the best model rises by about a third, and it ranges from $50,244 to $75,787 between folds. Most of the benefit of latitude and longitude disappears. The $44,497 above is therefore the error to expect for districts surrounded by known ones, not for a new region.
+
 The first version, in the notebook, used only four features and reached a test RMSE of about $72,700. This version adds location, housing age, size and ocean proximity.
 
 ## Method
@@ -41,6 +56,8 @@ The first version, in the notebook, used only four features and reached a test R
 ```sh
 pip install -r requirements.txt
 python train_model.py
+python spatial_check.py
+python -m unittest
 ```
 
 The script reads the dataset (20,640 rows) from a [public copy](https://github.com/ageron/handson-ml2/tree/master/datasets/housing) and writes `metrics.json` and `results.png`. It takes about three minutes on a laptop.
@@ -50,6 +67,8 @@ The script reads the dataset (20,640 rows) from a [public copy](https://github.c
 | File | Contents |
 |---|---|
 | `train_model.py` | Features, model comparison and evaluation |
+| `spatial_check.py`, `spatial_check.json` | Test on unseen areas, and its scores |
+| `test_project.py` | Unit tests, run on every push |
 | `metrics.json`, `results.png` | Scores and chart from the latest run |
 | `House_Price_Prediction_Feature_Engineering.ipynb` | First version, with residual plots and XGBoost |
 
